@@ -1,4 +1,4 @@
-"""Regenerate index.html from Pharma_DS_Course_Overview.xlsx (sheets 'SDU' and 'UCPH').
+"""Regenerate index.html from Pharma_DS_Course_Overview.xlsx (sheet 'SDU').
 
 Usage: python build.py
 """
@@ -12,7 +12,7 @@ import openpyxl
 XLSX_PATH = Path(__file__).parent / "Pharma_DS_Course_Overview.xlsx"
 HTML_PATH = Path(__file__).parent / "index.html"
 
-# Shared colour pool — categories are assigned slugs/colours in order, per university.
+# Course categories are assigned slugs and colours in order.
 SLUG_POOL = ["cat-quant", "cat-chem", "cat-bio", "cat-physio", "cat-form", "cat-practice"]
 COLOR_POOL = ["#DECBE4", "#B3CDE3", "#CCEBC5", "#FBB4AE", "#FED9A6", "#FFFFCC"]
 
@@ -108,15 +108,6 @@ UNIVERSITIES = [
         "headline_fmt": "Bachelor of Pharmacy – Course Overview (SDU, last updated {date})",
         "footer_pattern": re.compile(r"Last updated [^·]*· University of Southern Denmark"),
         "footer_fmt": "Last updated {date} · University of Southern Denmark",
-    },
-    {
-        "key": "ucph",
-        "sheet": "UCPH",
-        "category_order": None,  # auto-detected: order of first appearance in the sheet
-        "headline_pattern": re.compile(r"University of Copenhagen – Course Overview \([^)]*\)"),
-        "headline_fmt": "University of Copenhagen – Course Overview (last updated {date})",
-        "footer_pattern": re.compile(r"Last updated [^·]*· University of Copenhagen"),
-        "footer_fmt": "Last updated {date} · University of Copenhagen",
     },
 ]
 
@@ -538,7 +529,7 @@ def main():
         total_courses += sum(len(v) for v in by_semester.values())
 
     HTML_PATH.write_text(text, encoding="utf-8")
-    print(f"Wrote {HTML_PATH} from {total_courses} courses across {len(UNIVERSITIES)} universities.")
+    print(f"Wrote {HTML_PATH} from {total_courses} SDU courses.")
 
 
 if __name__ == "__main__":
